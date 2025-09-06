@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+       
+       
+        console.log("Insert your card to begin");
+
+       
+        let balance = 10000;
+        let pin = prompt("Enter your PIN: ");
+
+         if(pin >0 && pin.length ==4){
+          console.log("PIN accepted");
+          
+        }
+        else{
+          console.log("Invalid PIN,please try again");
+           exit();
+        }
+
+        console.log("1.withdrawl cash");
+        console.log("2.check balance");
+        console.log("3.Deposit");
+        console.log("4.exit");
+
+
+        let choice = prompt("Enter your choice: ");
+        if(choice ==1){
+          console.log("you have chosen for withdrawl");
+           let amount = prompt("Enter the amount to withdrawal: ");
+          if(amount <=balance){
+            balance -=amount;
+            console.log("Withdrawal Amount : "+amount);
+            console.log("Withdrawal Successfully");
+            console.log("Your curent balance  : "+balance);
+         if (balance<500){
+          console.log("Your balance is low Please deposit more  funds");
+           }
+        else {
+          console.log("you have a sufficent balance");
+        }
+       
+          }
+          else{
+            console.log("Insufficient balance");
+          }
+
+        exit();
+        }
+        else if(choice ==2){
+          console.log("your current balance is : "+balance);
+
+          exit();
+        }
+        else if(choice ==3){
+         console.log("you have choosen for deposit");
+          let deposit = prompt("Enter the amount to deposit: ");
+          if(deposit >0){
+            balance += parseInt(deposit);
+            console.log("Deposited Amount : "+deposit);
+            console.log("Deposit Successfully");
+            console.log("Your curent balance  : "+balance);
+            if (balance<500){
+          console.log("Your balance is low Please deposit more  funds");
+           }
+           else {
+          console.log("you have a sufficent balance");
+        }
+
+          }
+          else{
+            console.log("Invalid deposit amount");
+          }
+
+         ;
+  
+         
+        }
+        else{
+          console.log("Thank you for using ATM");
+          exit();
+        }
+      
+         let confirm  = prompt(" Do you want to continue? (yes/no)");
+       
+
+    </script>
+</body>
+</html>
